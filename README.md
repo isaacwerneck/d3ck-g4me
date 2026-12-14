@@ -1,65 +1,104 @@
 # Deck Game
 
-Estou desenvolvendo um RPG de cartas colecionáveis para celular na horizontal, com apresentação HD-2D e batalhas por turnos. O nome ainda é provisório; `d3ck-g4me` é o nome do repositório.
+Deck Game é um RPG de cartas colecionáveis para celular na horizontal, com apresentação HD-2D e batalhas por turnos. O nome do jogo é provisório; `d3ck-g4me` é o nome do repositório.
 
-A ideia central é simples: montar um deck não é só escolher as cartas mais fortes. A ordem em que elas são jogadas muda o resultado da batalha.
+Cada run utiliza um personagem e avança por um mapa ramificado com batalhas, baús, eventos, salas secretas e mini-boss. Moedas, coleção e upgrades permanentes persistem entre runs. Personagens e cartas possuem raridade e podem ser obtidos em pacotes. A coleção amplia as builds disponíveis e não substitui a montagem do deck nem a tomada de decisão em batalha.
 
-Cada run usa um personagem e avança por um mapa ramificado com batalhas, baús, eventos, salas secretas e mini-boss. Entre runs ficam moedas, coleção e upgrades permanentes. Personagens e cartas têm raridade e podem vir em pacotes, mas colecionar serve para abrir builds novas, não para comprar vitória.
+## Estado do projeto
 
-## Estado atual
+- **Documentação:** docs v1.0.2, mantida neste repositório.
+- **Jogo:** Fase 0, protótipo de batalha jogável em HTML/ZIP, sem arte final e sem release.
+- **Código:** o código do protótipo ainda não está neste repositório.
+- **Conteúdo deste repositório:** documentação em Markdown. A leitura não exige instalação de dependências.
 
-- **Documentação:** docs v1.0.1.
-- **Jogo:** Fase 0, um protótipo de batalha jogável em HTML/ZIP, ainda sem arte final e sem release.
-- **Este repositório:** por enquanto guarda a documentação. O código do protótipo ainda não está aqui.
+A Fase 0 cobre o núcleo inicial de batalha: turnos, energia, mão, descarte, intenção inimiga visível e compatibilidade entre personagem e cartas. Os sistemas descritos abaixo estão documentados e dependem do fechamento de números e dos primeiros personagens para entrar nas próximas versões do protótipo.
 
-A Fase 0 prova o básico: turno, energia, mão, descarte, intenção inimiga visível e compatibilidade entre personagem e cartas. Os sistemas abaixo já estão definidos no papel e entram nas próximas versões do protótipo depois de fecharmos os números e os primeiros personagens.
+## Funcionalidades e sistemas
 
-## Como o combate funciona
+- **Sequência e Infusão:** a carta anterior pode infundir a próxima. Bola de Fogo azul seguida de Rajada de Flechas verde produz flechas flamejantes. Água seguida de Choque também combina, mesmo com as duas cartas azuis, porque o elemento faz parte da interação.
+- **Eco:** cartas com Eco produzem efeito ao serem descartadas, exauridas ou embaralhadas de volta no deck.
+- **Interrupção:** a intenção inimiga é anunciada antes da ação. As respostas possíveis incluem defender, eliminar o inimigo antes da ação, atrasar, desviar, copiar ou cancelar a intenção.
+- **Quatro cores:** Vermelho representa força física e risco; Azul, magia e controle; Verde, natureza, veneno, invocação e habilidades; Amarelo, defesa, cura e proteção.
+- **Cor, tipo e família:** a cor define a natureza do poder; o tipo define a execução da carta — Ataque, Magia, Habilidade, Defesa ou Poder; a família define a afinidade de uso, como Lâmina, Arco, Cajado, Punho, Frasco ou Sombra.
+- **Energia por personagem:** cada personagem possui energia máxima e recuperação por turno próprias. Cartas custam energia, e a escolha entre gastar no turno atual ou guardar para um combo faz parte do sistema.
+- **Passivas:** cada personagem possui duas passivas, uma forte e uma menor. Personagens e passivas começam bloqueados e são desbloqueados durante o jogo, uma passiva de cada vez.
+- **Coleção e progressão:** cartas, personagens, pacotes, moedas e upgrades permanentes formam a progressão entre runs.
 
-- **Sequência e Infusão:** a carta anterior pode infundir a próxima. Uma Bola de Fogo azul seguida de uma Rajada de Flechas verde vira flechas flamejantes. Água seguida de Choque, mesmo sendo as duas azuis, também combina porque o elemento importa.
-- **Eco:** descartar não é só perder a carta. Cartas com Eco fazem alguma coisa quando são descartadas, exauridas ou embaralhadas de volta no deck.
-- **Interrupção:** o inimigo anuncia a intenção dele. Dá para defender, matar antes, atrasar a ação, desviar, copiar ou quebrar o que ele ia fazer.
-- **Quatro cores:** Vermelho é força física e risco; Azul é magia e controle; Verde mistura natureza, veneno, invocação e habilidades; Amarelo é defesa, cura e proteção.
-- **Cor, tipo e família são coisas diferentes:** a cor diz de onde vem o poder, o tipo diz como a carta é executada — Ataque, Magia, Habilidade, Defesa ou Poder — e a família diz quem usa bem aquilo, como Lâmina, Arco, Cajado, Punho, Frasco ou Sombra.
+## Stack e dependências
 
-## Personagens, energia e passivas
+A rota de desenvolvimento é web primeiro, com empacotamento posterior para celular.
 
-Cada personagem tem energia máxima e recuperação por turno próprias. Um Cavaleiro pode jogar poucas cartas fortes todo turno, enquanto um Mago guarda energia por alguns turnos para soltar uma magia cara. Gastar agora ou guardar para montar o combo faz parte da decisão.
+| Parte | Tecnologia | Uso |
+| --- | --- | --- |
+| Linguagem | TypeScript | Código do protótipo e regras do jogo |
+| Renderização | PixiJS | Apresentação 2D da batalha |
+| Build e desenvolvimento | Vite | Servidor local e geração do build web |
+| Testes | Vitest | Testes automatizados das regras e da simulação |
+| Documentação | Markdown | Especificação, decisões, roadmap e changelog |
 
-Todo personagem tem duas passivas: uma forte e uma menor. Personagens e passivas começam bloqueados e são desbloqueados jogando, uma passiva de cada vez. A passiva precisa mudar o jeito de jogar, não ser só um bônus escondido de dano.
+O protótipo da Fase 0 usa TypeScript, PixiJS e Vite, com testes em Vitest. Este repositório contém apenas a documentação em Markdown; nenhuma dependência precisa ser instalada para leitura.
+
+## Estrutura do repositório
+
+```text
+.
+├── README.md
+├── CHANGELOG.md
+├── context.md
+├── AGENTS.md
+└── docs/
+    ├── indice.md
+    ├── arte/
+    ├── cartas/
+    ├── design/
+    ├── personagens/
+    ├── producao/
+    ├── run/
+    ├── sistemas/
+    └── tecnica/
+```
 
 ## Documentação
 
-Comece pelo [contexto](context.md) e pelo [índice](docs/indice.md). Os documentos principais são:
-
-- [Visão e pilares](docs/design/visao-e-pilares.md) — o que o jogo é, o que ele não é e o escopo que estou mirando.
+- [Contexto](context.md) — conceito, ciclo principal e decisões estruturais.
+- [Índice](docs/indice.md) — mapa completo da documentação.
+- [Visão e pilares](docs/design/visao-e-pilares.md) — definição do jogo, limites de escopo e pilares de design.
 - [Combate](docs/sistemas/combate.md) — turnos, mão, Eco, Interrupção, intenção inimiga e casos-limite.
-- [Cores e combos](docs/sistemas/cores-e-combos.md) — as quatro cores, Infusão, Intensidade, elementos e limite de empilhamento.
-- [Energia e passivas](docs/sistemas/energia-e-passivas.md) — ritmo de energia por personagem e desbloqueio das passivas.
+- [Cores e combos](docs/sistemas/cores-e-combos.md) — quatro cores, Infusão, Intensidade, elementos e limite de empilhamento.
+- [Energia e passivas](docs/sistemas/energia-e-passivas.md) — energia máxima, recuperação por turno e desbloqueio de passivas.
 - [Personagens](docs/personagens/personagens.md) — arquétipos, afinidades e exemplos de passivas.
 - [Cartas e deck](docs/cartas/cartas-e-deck.md) — anatomia da carta, raridade, montagem de deck e orçamento de poder.
 - [Run, meta e progressão](docs/run/run-meta-progressao.md) — mapa ramificado, recompensas, coleção, pacotes e upgrades.
 - [Identidade visual](docs/arte/identidade-visual.md) — direção HD-2D e leitura em tela horizontal.
 - [Técnica e fases](docs/tecnica/tecnica-e-fases.md) — rota web primeiro, arquitetura e ordem de produção.
-- [Roadmap](docs/producao/roadmap.md) — progresso da documentação, sem inflar porcentagem.
-- [Decisões em aberto](docs/producao/decisoes-em-aberto.md) — o que ainda falta fechar.
+- [Roadmap](docs/producao/roadmap.md) — progresso da documentação por critério.
+- [Decisões em aberto](docs/producao/decisoes-em-aberto.md) — decisões pendentes e documentos responsáveis.
 - [Balanceamento](docs/producao/balanceamento.md) — orçamentos, simulação e métricas.
-- [Versionamento](docs/producao/versionamento.md) — versão da documentação separada da versão do jogo.
+- [Versionamento](docs/producao/versionamento.md) — regras de versão da documentação e do jogo.
 - [Changelog](CHANGELOG.md) — histórico das versões da documentação.
-- [Orientações do repositório](AGENTS.md) — como trabalho neste repo e mantenho os documentos em sincronia.
+- [Orientações do repositório](AGENTS.md) — processo de decisão, documentação e versionamento.
 
-Os documentos marcam o que já foi decidido, o que ainda é proposta e o que está em aberto. Nome final, identidade visual detalhada, catálogo de cartas, economia e números finos ainda não estão fechados.
+Os documentos distinguem decisões aprovadas, propostas e decisões em aberto. Nome final, identidade visual detalhada, catálogo de cartas, economia e números finos permanecem em definição.
 
-Para ler no Obsidian, abra esta pasta como cofre e comece pelo [índice](docs/indice.md). Os links relativos funcionam tanto no Obsidian quanto no GitHub.
+## Como ler
+
+A documentação pode ser lida diretamente no GitHub pelos links relativos. Para leitura no Obsidian, a pasta do repositório deve ser aberta como cofre, com início pelo [índice](docs/indice.md).
 
 ## Versionamento
 
-Uso SemVer separado para documentação e jogo. A documentação está em **docs v1.0.1**; o jogo continua na **Fase 0**, sem release. Detalhes em [versionamento](docs/producao/versionamento.md).
+A documentação e o jogo usam versões separadas:
 
-## Próximos passos
+- **Documentação:** SemVer no formato `docs vMAJOR.MINOR.PATCH`. A versão atual é **docs v1.0.2**.
+- **Jogo:** estágio de desenvolvimento. O estágio atual é **Fase 0**, sem release.
 
-1. Fechar Cavaleiro, Mago e Arqueiro com vida, energia, afinidades e passivas.
-2. Fechar os números base de dano, defesa, custo e Infusão.
+As regras completas estão em [versionamento](docs/producao/versionamento.md).
+
+## Roadmap e próximos passos
+
+1. Definir Cavaleiro, Mago e Arqueiro com vida, energia, afinidades e passivas.
+2. Definir os números base de dano, defesa, custo e Infusão.
 3. Prototipar sequência/Infusão, Eco e Interrupção na batalha.
-4. Simular e balancear antes de considerar qualquer sistema pronto.
-5. Testar uma fatia visual HD-2D antes de produzir arte em volume.
+4. Simular e balancear os sistemas antes da validação de cada versão.
+5. Testar uma fatia visual HD-2D antes da produção de arte em volume.
+
+O progresso detalhado está em [roadmap](docs/producao/roadmap.md).

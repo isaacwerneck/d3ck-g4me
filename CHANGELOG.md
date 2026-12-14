@@ -4,6 +4,17 @@ Todas as mudanças relevantes da documentação do Deck Game são registradas aq
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e a versão da documentação segue [SemVer](docs/producao/versionamento.md), separada da versão do jogo.
 
+## [docs v1.0.2] - 2026-12-14
+
+### Alterado
+
+- README reescrito como documentação clássica de projeto, com descrição objetiva, estado atual, funcionalidades, stack/dependências, estrutura do repositório, forma de leitura, versionamento e próximos passos.
+- Regra de README atualizada nas orientações do repositório: sem primeira pessoa de experiência individual do desenvolvedor e sem reportagem em terceira pessoa.
+
+### Notas
+
+- Correção de texto e processo, sem mudança de decisão, sistema ou roadmap.
+
 ## [docs v1.0.1] - 2026-12-12
 
 ### Alterado

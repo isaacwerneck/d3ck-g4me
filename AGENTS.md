@@ -12,7 +12,7 @@ Estas orientações valem para qualquer pessoa ou agente trabalhando neste repos
 
 ## Documentação
 
-- README é voz de desenvolvedor explicando o próprio projeto: direto, técnico, natural e em primeira pessoa quando fizer sentido. Nada de reportagem em terceira pessoa sobre o Isaac, nada de cara de texto de IA ou relatório interno.
+- README é documentação clássica sobre o projeto: descrição objetiva do que o projeto é, estado atual, funcionalidades, stack/dependências, estrutura, forma de leitura ou execução e próximos passos. Sem primeira pessoa de experiência individual do desenvolvedor e sem reportagem em terceira pessoa sobre o Isaac.
 - Separar sempre **Aprovado**, **Proposta** e **Em aberto**. Hipótese escrita não vira fato.
 - Um número tem um dono: a regra fina mora no documento do sistema; índice, roadmap e decisões apontam para lá sem duplicar valor.
 - Decisão nova que conflita com texto antigo corrige o texto antigo na mesma rodada.
